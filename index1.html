@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Wish</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 340px;
+}
+
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.generate { background: gold; }
+.whatsapp { background: #25D366; color: white; }
+.sms { background: #00bcd4; color: white; }
+
+#wishBox {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🎉 Happy New Year 🎉</h2>
+
+    <input id="sender" placeholder="Your Name">
+    <input id="receiver" placeholder="Receiver Name">
+
+    <button class="generate" onclick="generateWish()">Generate Wish</button>
+
+    <div id="wishBox"></div>
+
+    <button class="whatsapp" onclick="sendWhatsApp()">Send via WhatsApp</button>
+    <button class="sms" onclick="sendSMS()">Send via SMS</button>
+</div>
+
+<script>
+let message = "";
+
+function generateWish() {
+    const sender = document.getElementById("sender").value.trim();
+    const receiver = document.getElementById("receiver").value.trim();
+    const year = new Date().getFullYear();
+
+    if (!sender || !receiver) {
+        alert("Please enter both names");
+        return;
+    }
+
+    message = `🎉 Happy New Year ${year}, ${receiver}! 🎉
+
+May this year bring happiness, success, and good health.
+Wishing you lots of smiles and joyful moments ✨
+
+From,
+${sender}`;
+
+    document.getElementById("wishBox").innerText = message;
+}
+
+function sendWhatsApp() {
+    if (!message) {
+        alert("Generate the wish first!");
+        return;
+    }
+    const url = "https://wa.me/?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+
+function sendSMS() {
+    if (!message) {
+        alert("Generate the wish first!");
+        return;
+    }
+    window.location.href = "sms:?body=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
